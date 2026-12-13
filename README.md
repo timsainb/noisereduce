@@ -84,8 +84,9 @@ y : np.ndarray [shape=(# frames,) or (# channels, # frames)], real-valued
       input signal
   sr : int
       sample rate of input signal / noise signal
-  y_noise : np.ndarray [shape=(# frames,) or (# channels, # frames)], real-valued
-      noise signal to compute statistics over (only for non-stationary noise reduction).
+  y_noise : np.ndarray [shape=(# frames,) or (# channels, # frames)], optional
+      Reference noise clip used to estimate noise statistics when stationary=True.
+      If omitted, stationary noise reduction estimates these statistics from y.
   stationary : bool, optional
       Whether to perform stationary, or non-stationary noise reduction, by default False
   prop_decrease : float, optional
