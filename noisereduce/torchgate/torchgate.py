@@ -1,3 +1,5 @@
+from math import ceil
+
 import torch
 from torch.nn.functional import conv1d, conv2d
 from typing import Union, Optional
@@ -91,7 +93,7 @@ class TorchGate(torch.nn.Module):
         )
         if n_grad_freq < 1:
             raise ValueError(
-                f"freq_mask_smooth_hz needs to be at least {int((self.sr / (self._n_fft / 2)))} Hz"
+                f"freq_mask_smooth_hz needs to be at least {ceil(self.sr / (self.n_fft / 2))} Hz"
             )
 
         n_grad_time = (
